@@ -14,6 +14,11 @@ const Login = () => {
     e.preventDefault();
     // Simulate login
     console.log('Logged in with', formData);
+    if(formData.identifier.toLowerCase().includes('admin')) {
+      localStorage.setItem('userRole', 'admin');
+    } else {
+      localStorage.setItem('userRole', 'user');
+    }
     navigate('/home');
   };
 
