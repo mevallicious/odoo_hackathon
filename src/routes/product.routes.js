@@ -1,7 +1,7 @@
 import {Router} from "express"
 import multer from "multer"
-import { isAdmin , identifyUser } from "../middleware/auth.middleware.js";
-import { createProduct } from "../controllers/product.controller.js";
+import { isAdmin , identifyUser , isStaff } from "../middleware/auth.middleware.js";
+import { getAllProducts,createProduct } from "../controllers/product.controller.js";
 const upload = multer({ storage: multer.memoryStorage() }); 
 const productRouter =Router()
 
@@ -13,5 +13,12 @@ const productRouter =Router()
  * @route - protected
  */
 productRouter.post("/add", identifyUser, isAdmin, upload.single('image'), createProduct);
+
+/**
+ * GET - api/products/
+ * @desc - Fetch all active products for the POS terminal
+ * @access - Private (Staff & Admin)
+ */
+productRouter.get("/", identifyUser, isStaff, getAllProducts);
 
 export default productRouter
