@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { User, Lock, Coffee } from 'lucide-react';
 
 const Login = () => {
   const [formData, setFormData] = useState({ identifier: '', password: '' });
+  const navigate = useNavigate();
 
   const handleInputChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -13,6 +14,7 @@ const Login = () => {
     e.preventDefault();
     // Simulate login
     console.log('Logged in with', formData);
+    navigate('/home');
   };
 
   return (

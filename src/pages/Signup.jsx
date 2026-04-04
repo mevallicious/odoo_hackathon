@@ -14,7 +14,7 @@ const Signup = () => {
     e.preventDefault();
     // Simulate successful signup
     console.log('Signed up with', formData);
-    navigate('/login');
+    navigate('/home');
   };
 
   return (
