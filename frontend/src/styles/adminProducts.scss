@@ -1,0 +1,89 @@
+@import './variable';
+
+.admin-products-wrapper {
+  padding: 2.5rem;
+  background: #f7faf9;
+  min-height: calc(100vh - 60px);
+
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h1 { font-size: 1.6rem; color: $text-dark; margin: 0; }
+    p { margin: 0; color: $text-muted; }
+  }
+
+  .product-form {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: $shadow-sm;
+    margin-bottom: 1.5rem;
+
+    form {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+
+      input, select {
+        padding: 0.65rem 0.9rem;
+        border: 1px solid #e6eef3;
+        border-radius: 8px;
+        min-width: 180px;
+        outline: none;
+      }
+
+      button {
+        background: $primary;
+        color: white;
+        border: none;
+        padding: 0.65rem 1.1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .product-list {
+    background: white;
+    border-radius: 12px;
+    padding: 0.75rem;
+    box-shadow: $shadow-sm;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      thead th {
+        text-align: left;
+        padding: 0.9rem;
+        font-size: 0.8rem;
+        color: $text-muted;
+        border-bottom: 1px solid #f0f6f9;
+      }
+
+      tbody td {
+        padding: 0.9rem;
+        border-bottom: 1px solid #fbfcfd;
+        color: $text-dark;
+      }
+
+      tbody tr:hover { background: #fbfbfb; }
+
+      .actions button {
+        margin-right: 0.5rem;
+        padding: 0.45rem 0.7rem;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .actions .edit { background: linear-gradient(135deg, #fff8e6, #fff1d6); color: $text-dark; border-color: #ffe8b5; }
+      .actions .delete { background: linear-gradient(135deg, #ffecec, #ffdede); color: #b91c1c; border-color: #f7bcbc; }
+    }
+  }
+}

@@ -41,6 +41,43 @@
             .order-id { color: $text-muted; font-size: 0.8rem; margin-top: 10px; }
         }
 
+        .paypal-section, .cash-section {
+            text-align: center;
+            margin-top: 12px;
+
+            h3 { margin-bottom: 10px; color: $text-dark; }
+
+            .paypal-buttons, & > div[ref] {
+                display: flex;
+                justify-content: center;
+            }
+        }
+
+        .cash-section {
+            margin-top: 18px;
+            .cash-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6rem;
+                background: linear-gradient(135deg, #fff 0%, #f6f6f6 100%);
+                border: 1px solid #eee;
+                padding: 0.6rem 1rem;
+                border-radius: 10px;
+                cursor: pointer;
+                font-weight: 700;
+                color: $text-dark;
+                transition: transform 0.12s ease, box-shadow 0.12s ease;
+            }
+
+            .cash-btn:active { transform: translateY(1px); }
+
+            .cash-btn.confirming {
+                background: linear-gradient(135deg, $primary 0%, darken($primary, 8%) 100%);
+                color: white;
+                box-shadow: 0 8px 24px rgba($primary, 0.18);
+            }
+        }
+
         .bill-details {
             text-align: left;
             margin-top: 20px;

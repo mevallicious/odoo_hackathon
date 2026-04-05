@@ -77,3 +77,77 @@
         }
     }
 }
+
+.admin-dashboard {
+    padding: 2rem;
+
+    .admin-nav {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+
+        button {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 700;
+            color: $text-dark;
+        }
+
+        button.active {
+            background: $primary;
+            color: white;
+            box-shadow: 0 6px 18px rgba($primary, 0.15);
+        }
+    }
+
+    .admin-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .admin-logout {
+        button {
+            background: linear-gradient(135deg, $primary 0%, darken($primary, 8%) 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba($primary, 0.18);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        button:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba($primary, 0.22); }
+    }
+
+    .admin-action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+
+        .action-card {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+            border: 1px solid #eef2f7;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+            .icon { font-size: 1.6rem; }
+            .label { font-weight: 800; color: $text-dark; }
+
+            &:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+        }
+    }
+
+    .admin-content { padding-top: 0.5rem; }
+}

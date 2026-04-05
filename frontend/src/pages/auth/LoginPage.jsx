@@ -31,7 +31,7 @@ export default function LoginPage() {
             if (userRole === 'Admin') {
                 navigate('/admin/staff');
             } else if (userRole === 'Staff') {
-                navigate('/dashboard');
+                navigate('/staff');
             } else {
                 navigate('/menu');
             }

@@ -34,6 +34,18 @@ export default function Navbar() {
                     >
                         💳 Register
                     </button>
+                    <button 
+                        className={location.pathname === '/staff' ? 'active' : ''}
+                        onClick={() => navigate('/staff')}
+                    >
+                        👩‍💼 Staff
+                    </button>
+                    <button 
+                        className={location.pathname === '/staff/orders' ? 'active' : ''}
+                        onClick={() => navigate('/staff/orders')}
+                    >
+                        🧾 Orders
+                    </button>
                 </div>
             </div>
 

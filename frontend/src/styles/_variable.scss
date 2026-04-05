@@ -1,28 +1,34 @@
 // src/styles/_variable.scss
 
-// 1. Core Brand Colors (Premium Theme)
-$primary: #5c3b53;      // Plum/Burgundy 
-$secondary: #a8a0a4;    // Soft accent
+// Classic Vintage / Retro Palette
+$primary: #3d2b2a;        // Deep chocolate (primary)
+$accent: #d4a373;         // Warm tan / caramel accent
+$muted: #7c8b74;          // Muted sage/olive
+$secondary: $accent;      // backward-compatible secondary color
+$cream: #f2e9dc;          // Soft cream background
+$ivory: #fffaf0;          // Card surface
+$text-dark: #2b211f;      // Dark text with warm undertone
+$text-muted: #8a7d75;     // Muted warm gray
 
-// 2. Backgrounds & Surfaces
-$bg-main: #f4eef2;      
-$bg-gradient: radial-gradient(circle at top right, #fdf4f7, #f4eef2); 
-$bg-surface: #ffffff;   // Pure white for cards
-$bg-input: #f4eced;     // Soft pinkish-grey for form inputs
+// Status Colors
+$status-available: #8fbf9f; // soft green
+$status-occupied: #b85b51;  // warm red
+$status-preparing: #e6b77a; // soft orange
+$status-paid: #5b8aa3;      // muted blue
 
-// 3. Typography
-$text-dark: #1a1a1a;    // Deep black for headings
-$text-muted: #8c8c8c;   // Soft gray for subtitles
+// Backgrounds & surfaces
+$bg-main: $cream;
+$bg-gradient: radial-gradient(circle at top right, lighten($cream, 2%), $cream);
+$bg-surface: $ivory;
+$bg-input: #efe7dd;
 
-// 4. POS Status Colors (Crucial for Tables later)
-$status-available: #10b981; // Green
-$status-occupied: #ef4444;  // Red
-$status-preparing: #f59e0b; // Orange
-$status-paid: #3b82f6;      // Blue
+// Layout & Borders
+$border-radius: 12px;
+$border-radius-sm: 8px;
+$border-color: #e6d9cd;
+$shadow-sm: 0 6px 18px rgba(45, 34, 32, 0.06);
+$shadow-md: 0 12px 36px rgba(45, 34, 32, 0.08);
 
-// 5. Layout & Borders
-$border-radius: 20px;       
-$border-radius-sm: 10px;    
-$border-color: #eaeaea;     
-$shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05); 
-$shadow-md: 0 10px 30px rgba(0, 0, 0, 0.03);
+// Typography defaults (names only, import in main.scss)
+$font-heading: 'Playfair Display', serif;
+$font-body: 'Merriweather', serif;

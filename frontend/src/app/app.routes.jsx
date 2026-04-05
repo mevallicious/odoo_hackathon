@@ -16,6 +16,7 @@ import OrderScreen from '../pages/pos/OrderScreen';
 import PaymentScreen from '../pages/pos/PaymentScreen';
 import KitchenDisplay from '../pages/kitchen/KitchenDisplay';
 import StaffOrderList from '../pages/staff/StaffOrderList';
+import StaffDashboard from '../pages/staff/StaffDashboard';
 
 // User (Customer) Pages
 import UserMenu from '../pages/user/UserMenu';
@@ -39,6 +40,14 @@ export default function AppRoutes() {
                 <ProtectedRoute>
                     <RoleGuard allowedRoles={['Staff', 'Admin']}>
                         <Dashboard />
+                    </RoleGuard>
+                </ProtectedRoute>
+            } />
+
+            <Route path="/staff" element={
+                <ProtectedRoute>
+                    <RoleGuard allowedRoles={['Staff', 'Admin']}>
+                        <StaffDashboard />
                     </RoleGuard>
                 </ProtectedRoute>
             } />

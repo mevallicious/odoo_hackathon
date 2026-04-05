@@ -1,0 +1,40 @@
+@import './variable';
+
+.staff-dashboard {
+  padding: 1.5rem 2rem;
+  min-height: calc(100vh - 60px);
+  background: $bg-main;
+  color: $text-dark;
+
+  .staff-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+
+    h2 { font-family: $font-heading; font-size: 1.6rem; margin: 0; }
+
+    .actions { display: flex; gap: 0.75rem;
+      button { background: $primary; color: $ivory; border: none; padding: 0.5rem 0.9rem; border-radius: $border-radius-sm; cursor: pointer; font-weight: 700; }
+    }
+  }
+
+  .quick-stats { display: flex; gap: 1rem; align-items: stretch;
+    .stat-card {
+      background: $bg-surface;
+      padding: 1rem;
+      border-radius: $border-radius;
+      box-shadow: $shadow-sm;
+      min-width: 160px;
+      flex: 1;
+
+      h3 { margin: 0 0 0.5rem 0; font-size: 0.9rem; color: $text-muted; }
+      p { margin: 0; font-size: 1.4rem; font-weight: 800; color: $primary; }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .quick-stats { flex-direction: column; }
+    .staff-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  }
+}

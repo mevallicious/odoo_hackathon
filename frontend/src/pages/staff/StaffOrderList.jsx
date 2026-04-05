@@ -2,17 +2,14 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api/config'
+import useStaffOrders from '../../hooks/useStaffOrders';
 
 export default function StaffOrderList() {
-    const [orders, setOrders] = useState([]);
+    const { orders, loading, error, refresh } = useStaffOrders(30000);
     const [currentTime, setCurrentTime] = useState(new Date());
     const navigate = useNavigate();
 
-    const fetchOrders = async () => {
-        const res = await api.get('/orders');
-        // Only show active orders (Draft, Preparing, Ready)
-        setOrders(res.data.filter(o => o.status !== 'Paid'));
-    };
+    const fetchOrders = refresh;
 
     useEffect(() => {
         fetchOrders();
@@ -54,8 +51,19 @@ export default function StaffOrderList() {
                 <span>ACTION</span>
             </div>
 
+            <div style={{padding: '0 2rem 1rem 2rem'}}>
+                <label style={{display:'flex',gap:'.5rem',alignItems:'center',marginBottom:'.5rem'}}>
+                    <input type="checkbox" onChange={(e) => setShowRaw(e.target.checked)} />
+                    <span style={{fontSize:'.9rem',color:'#666'}}>Show raw order JSON (debug)</span>
+                </label>
+            </div>
+
             <div className="orders-scroll-area">
-                {orders.length === 0 ? (
+                {loading ? (
+                    <div className="empty-state">Loading orders…</div>
+                ) : error ? (
+                    <div className="empty-state">Error loading orders</div>
+                ) : orders.length === 0 ? (
                     <div className="empty-state">No active orders. Relax or clean the counter! ☕</div>
                 ) : (
                     orders.map(order => {
@@ -68,7 +76,7 @@ export default function StaffOrderList() {
                                 </div>
                                 
                                 <div className="table-badge">
-                                    T-{order.table?.tableNumber || '??'}
+                                    T-{order.table?.tableNumber || order.tableNumber || (order.table ? String(order.table).slice(-4) : '??')}
                                 </div>
 
                                 <div className="status-cell">
@@ -92,6 +100,11 @@ export default function StaffOrderList() {
                             </div>
                         );
                     })
+                )}
+                {showRaw && (
+                    <pre style={{padding:'1rem',background:'#fff',margin:'1rem',borderRadius:8,overflowX:'auto'}}>
+                        {JSON.stringify(orders, null, 2)}
+                    </pre>
                 )}
             </div>
         </div>

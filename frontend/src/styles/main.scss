@@ -4,8 +4,11 @@
 @import './floorView.scss';
 @import './orderScreen.scss';
 @import './adminManagement.scss';
+@import './adminProducts.scss';
+@import './adminKitchen.scss';
 @import './kitchen.scss';
 @import './menu.scss';
+@import './staffDashboard.scss';
 @import './myOrder.scss';
 @import './payment.scss';
 @import './staffOrderList.scss';
@@ -24,7 +27,7 @@
 body, html {
     height: 100%;
     width: 100%;
-    overflow: hidden; // Prevents global bounce/scroll
+    overflow: auto; // Allow normal page scrolling
     background-color: $bg-main;
 }
 

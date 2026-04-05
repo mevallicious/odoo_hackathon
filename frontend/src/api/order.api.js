@@ -1,4 +1,4 @@
-import api from './apiConfig';
+import api from './config';
 
 export const createOrder = async (orderData) => {
     const response = await api.post('/orders/create', orderData);

@@ -16,6 +16,6 @@ export const logout = async () => {
 };
 
 export const getMe = async () =>{
-    const response = await api.get("/auth/me")
+    const response = await api.get("/auth/get-me")
     return response.data
 }
