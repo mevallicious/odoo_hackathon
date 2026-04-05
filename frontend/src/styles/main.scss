@@ -1,0 +1,53 @@
+@import './variable';
+@import './login';
+@import './register';
+@import './floorView.scss';
+@import './orderScreen.scss';
+@import './adminManagement.scss';
+@import './kitchen.scss';
+@import './menu.scss';
+@import './myOrder.scss';
+@import './payment.scss';
+@import './staffOrderList.scss';
+@import './userCheckout.scss';
+@import './userPayment.scss';
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; // Prevents global bounce/scroll
+    background-color: $bg-main;
+}
+
+
+.pos-main-content {
+    height: 100vh;
+    width: 100vw;
+}
+
+// Example of how you'll use the variables later for your tables
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    
+    &.available {
+        background-color: rgba($status-available, 0.1);
+        color: $status-available;
+    }
+    
+    &.occupied {
+        background-color: rgba($status-occupied, 0.1);
+        color: $status-occupied;
+    }
+}

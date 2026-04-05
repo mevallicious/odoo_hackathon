@@ -1,0 +1,142 @@
+@import "./variable"; // Adjust path based on your folder structure
+
+.my-orders-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: $bg-main; // Using your Soft Pinkish-Grey
+
+    h1 {
+        font-size: 1.8rem;
+        color: $text-dark;
+        margin-bottom: 25px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .orders-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        .order-card {
+            background: $bg-surface;
+            border-radius: $border-radius-sm; // Using your 10px radius
+            padding: 20px;
+            box-shadow: $shadow-sm;
+            transition: all 0.3s ease;
+            border: 1px solid $border-color;
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: $shadow-md;
+            }
+
+            .order-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+
+                .order-no {
+                    font-weight: 600;
+                    color: $text-muted;
+                    font-family: 'Courier New', Courier, monospace;
+                    font-size: 0.9rem;
+                }
+
+                .status-badge {
+                    padding: 6px 14px;
+                    border-radius: 30px;
+                    font-size: 0.75rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+
+                    // Mapping to your Specific POS Status Colors
+                    &.pending { 
+                        background: rgba($status-preparing, 0.15); 
+                        color: $status-preparing; 
+                    }
+                    &.preparing { 
+                        background: rgba($status-preparing, 0.25); 
+                        color: darken($status-preparing, 10%); 
+                    }
+                    &.ready { 
+                        background: rgba($status-available, 0.15); 
+                        color: $status-available; 
+                    }
+                    &.paid { 
+                        background: rgba($status-paid, 0.15); 
+                        color: $status-paid; 
+                    }
+                }
+            }
+
+            .order-details {
+                margin-bottom: 15px;
+
+                p {
+                    margin: 5px 0;
+                    color: $text-dark;
+                    font-size: 0.95rem;
+
+                    &.total {
+                        font-size: 1.3rem;
+                        font-weight: 800;
+                        color: $primary; // Using your Plum/Burgundy signature color
+                        margin-top: 10px;
+                    }
+                }
+            }
+
+            .view-details-btn {
+                width: 100%;
+                padding: 12px;
+                border: none;
+                border-radius: $border-radius-sm;
+                background: $primary; // Premium Plum
+                color: white;
+                font-weight: 600;
+                cursor: pointer;
+                transition: opacity 0.3s;
+
+                &:hover {
+                    opacity: 0.9;
+                }
+            }
+        }
+    }
+
+    // --- Empty State ---
+    .no-orders-container {
+        text-align: center;
+        padding: 60px 20px;
+        background: $bg-surface;
+        border-radius: $border-radius;
+        box-shadow: $shadow-sm;
+        margin-top: 20px;
+
+        p {
+            font-size: 1.1rem;
+            color: $text-muted;
+            margin-bottom: 25px;
+        }
+
+        .go-to-menu {
+            padding: 14px 35px;
+            background: $primary;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba($primary, 0.2);
+
+            &:hover {
+                transform: scale(1.05);
+            }
+        }
+    }
+}

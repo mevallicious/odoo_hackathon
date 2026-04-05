@@ -1,0 +1,107 @@
+@import './variable';
+
+.payment-wrapper {
+    height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $bg-gradient;
+
+    .payment-card {
+        background: white;
+        width: 100%;
+        max-width: 500px;
+        padding: 2.5rem;
+        border-radius: $border-radius;
+        box-shadow: $shadow-md;
+        text-align: center;
+
+        header {
+            margin-bottom: 2rem;
+            position: relative;
+            .back-btn { position: absolute; left: 0; top: 0; background: none; border: none; color: $primary; cursor: pointer; font-weight: 600; }
+            h2 { margin: 0; font-size: 1.5rem; color: $text-dark; }
+            p { margin: 0.3rem 0 0; font-size: 0.85rem; color: $text-muted; }
+        }
+
+        .amount-display {
+            background: $bg-main;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            span { font-size: 0.8rem; color: $text-muted; text-transform: uppercase; letter-spacing: 1px; }
+            h1 { font-size: 3rem; margin: 0.5rem 0 0; color: $primary; }
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+
+            .method-btn {
+                padding: 1.5rem;
+                border-radius: 12px;
+                border: 1px solid $border-color;
+                background: white;
+                cursor: pointer;
+                font-weight: 700;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                transition: all 0.2s;
+
+                .icon { font-size: 1.5rem; }
+                &:hover { border-color: $primary; background: rgba($primary, 0.02); }
+                &.upi { grid-column: span 2; background: #f0f7ff; border-color: #3b82f6; color: #3b82f6; }
+            }
+        }
+    }
+
+    // B5: UPI QR Overlay
+    .qr-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(black, 0.8);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+
+        .qr-modal {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+
+            .qr-header {
+                margin-bottom: 1.5rem;
+                h3 { margin: 0; color: $text-dark; }
+                p { font-size: 0.9rem; color: $text-muted; }
+            }
+
+            .qr-placeholder {
+                margin: 0 auto 2rem;
+                width: 200px;
+                height: 200px;
+                background: #f9f9f9;
+                border: 1px solid #eee;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                img { max-width: 100%; }
+            }
+
+            .qr-actions {
+                display: flex;
+                gap: 1rem;
+                button {
+                    flex: 1; padding: 0.8rem; border-radius: 10px; border: none; font-weight: 700; cursor: pointer;
+                }
+                .cancel-btn { background: #eee; color: #666; }
+                .confirm-btn { background: $status-available; color: white; }
+            }
+        }
+    }
+}

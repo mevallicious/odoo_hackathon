@@ -1,0 +1,84 @@
+@import './variable';
+
+.staff-orders-wrapper {
+    height: calc(100vh - 60px);
+    background: #fdfcfd;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .list-header {
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        h2 { margin: 0; font-size: 1.4rem; color: $text-dark; }
+        span { font-size: 0.8rem; color: $text-muted; text-transform: uppercase; }
+        .refresh-btn { background: none; border: 1px solid #ddd; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; }
+    }
+
+    .orders-table-header {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+        padding: 1rem 2rem;
+        background: #f8f9fa;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #adb5bd;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .orders-scroll-area {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 2rem;
+
+        .empty-state { text-align: center; margin-top: 5rem; color: $text-muted; font-style: italic; }
+
+        .order-list-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #f1f1f1;
+            transition: background 0.2s;
+
+            &:hover { background: #fafafa; }
+
+            .order-info {
+                strong { font-size: 1rem; color: $text-dark; display: block; }
+                p { margin: 0; font-size: 0.75rem; color: $text-muted; }
+            }
+
+            .table-badge {
+                background: $bg-input; padding: 6px 12px; border-radius: 8px;
+                font-weight: 800; color: $primary; width: fit-content;
+            }
+
+            .status-pill {
+                padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700;
+                &.draft { background: rgba($status-occupied, 0.1); color: $status-occupied; }
+                &.preparing { background: rgba($status-preparing, 0.1); color: $status-preparing; }
+                &.ready { background: rgba($status-available, 0.1); color: $status-available; }
+            }
+
+            .time-cell {
+                font-weight: 700; font-size: 0.9rem;
+                &.timer-green { color: $status-available; }
+                &.timer-yellow { color: #f59e0b; }
+                &.timer-red { color: $status-occupied; animation: blink 1.5s infinite; }
+            }
+
+            .edit-btn {
+                background: $primary; color: white; border: none;
+                padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700;
+                font-size: 0.8rem; cursor: pointer;
+            }
+        }
+    }
+}
+
+@keyframes blink {
+    50% { opacity: 0.5; }
+}

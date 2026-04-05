@@ -1,0 +1,102 @@
+@import './variable';
+
+.user-checkout-wrapper {
+    height: 100vh;
+    width: 100vw;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .checkout-header {
+        padding: 1.5rem;
+        background: white;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        border-bottom: 1px solid #eee;
+
+        .back-btn { background: none; border: none; color: $primary; font-weight: 700; cursor: pointer; }
+        h2 { margin: 0; font-size: 1.2rem; color: $text-dark; }
+    }
+
+    .checkout-body {
+        flex: 1;
+        padding: 1.5rem;
+        overflow-y: auto;
+
+        .checkout-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            box-shadow: $shadow-sm;
+
+            h3 { margin: 0 0 1rem; font-size: 1rem; color: $text-dark; }
+
+            .table-input {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                background: #f1f3f5;
+                padding: 0 1rem;
+                border-radius: 12px;
+                height: 50px;
+                
+                span { font-weight: 700; color: #adb5bd; text-transform: uppercase; font-size: 0.8rem; }
+                input {
+                    flex: 1; border: none; background: none; outline: none;
+                    font-size: 1.2rem; font-weight: 700; color: $primary;
+                    &::placeholder { color: #dee2e6; }
+                }
+            }
+
+            .order-items {
+                .summary-item {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 0.8rem 0;
+                    border-bottom: 1px solid #f8f9fa;
+                    font-size: 0.95rem;
+
+                    &:last-child { border-bottom: none; }
+                    .qty { color: $primary; font-weight: 800; margin-right: 10px; }
+                    .name { flex: 1; color: $text-dark; font-weight: 500; }
+                    .price { font-weight: 700; color: $text-dark; }
+                }
+            }
+        }
+    }
+
+    .checkout-footer {
+        background: white;
+        padding: 1.5rem;
+        border-top: 1px solid #eee;
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+
+        .total-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            .label { color: $text-muted; font-weight: 600; }
+            .amount { font-size: 1.5rem; font-weight: 800; color: $primary; }
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 1.1rem;
+            border-radius: 15px;
+            background: $primary;
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+
+            &:disabled { opacity: 0.5; cursor: not-allowed; }
+            &:active { transform: scale(0.98); }
+        }
+    }
+}

@@ -1,0 +1,79 @@
+@import './variable';
+
+.admin-staff-wrapper {
+    height: calc(100vh - 60px);
+    background: #f4f7f6;
+    padding: 2.5rem;
+    overflow-y: auto;
+
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+
+        h1 { font-size: 1.8rem; color: $text-dark; margin: 0; }
+        p { font-size: 0.9rem; color: $text-muted; }
+        .add-btn {
+            background: $primary; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 10px; font-weight: 700; cursor: pointer;
+        }
+    }
+
+    .staff-table-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: $shadow-sm;
+        overflow: hidden;
+        border: 1px solid #edf2f7;
+
+        .staff-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+
+            th {
+                background: #fafbfc;
+                padding: 1.2rem;
+                font-size: 0.75rem;
+                font-weight: 800;
+                color: #a0aec0;
+                border-bottom: 1px solid #edf2f7;
+            }
+
+            td {
+                padding: 1.2rem;
+                border-bottom: 1px solid #f7f9fb;
+                font-size: 0.9rem;
+                color: $text-dark;
+            }
+
+            .user-cell {
+                display: flex; align-items: center; gap: 1rem;
+                .avatar {
+                    width: 35px; height: 35px; background: $bg-gradient; color: white;
+                    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+                    font-weight: 800; text-transform: uppercase;
+                }
+            }
+
+            .role-select {
+                padding: 0.5rem; border-radius: 8px; border: 1px solid #e2e8f0;
+                background: #fff; font-weight: 600; color: #4a5568; outline: none;
+            }
+
+            .status-tag {
+                font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 20px;
+                &.active { background: #ebfbee; color: #2f855a; }
+                &.inactive { background: #fff5f5; color: #c53030; }
+            }
+
+            .toggle-btn {
+                padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid transparent;
+                font-weight: 700; font-size: 0.75rem; cursor: pointer; transition: all 0.2s;
+                &.deactivate { color: #e53e3e; border-color: #feb2b2; background: transparent; &:hover { background: #fff5f5; } }
+                &.activate { color: #3182ce; border-color: #bee3f8; background: transparent; &:hover { background: #ebf8ff; } }
+            }
+        }
+    }
+}
